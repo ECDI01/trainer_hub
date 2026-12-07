@@ -27,6 +27,8 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontFamily: F.semi, fontSize: 11, lineHeight: 14 },
       }}>
       <Tabs.Screen name="index" options={tab('Train', 'barbell-outline')} />
+      <Tabs.Screen name="progress" options={tab('Progress', 'stats-chart-outline', member)} />
+      <Tabs.Screen name="food" options={tab('Food', 'nutrition-outline', member)} />
       <Tabs.Screen name="more" options={tab(member ? 'Profile' : 'More', member ? 'person-outline' : 'menu-outline')} />
     </Tabs>
   );

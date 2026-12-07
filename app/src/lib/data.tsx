@@ -23,7 +23,7 @@ type Ctx = {
   reset: () => Promise<void>;
   refresh: () => void;
   toast: (msg: string) => void;
-  act: <T>(p: Promise<T> | (() => Promise<T>), ok?: string | ((r: T) => string | null)) => Promise<T | undefined>;
+  act: <T>(p: Promise<T> | ((api: Api) => Promise<T>), ok?: string | ((r: T) => string | null)) => Promise<T | undefined>;
 };
 const DataCtx = createContext<Ctx | null>(null);
 const USER_KEY = 'trainer-hub-user';
@@ -68,7 +68,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       toast,
       act: async (p, ok) => {
         try {
-          const r = await (typeof p === 'function' ? p() : p);
+          const r = await (typeof p === 'function' ? p(api) : p);
           refresh();
           const m = typeof ok === 'function' ? ok(r) : ok;
           if (m) toast(m);

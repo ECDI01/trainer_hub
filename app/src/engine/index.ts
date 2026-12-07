@@ -10,7 +10,7 @@ import { loadWebEngine } from './web';
 
 const STORE_KEY = 'trainer-hub-engine-store';
  
-export type Api = Record<string, (...args: any[]) => any> & { demo?: boolean };
+export type Api = Record<string, (...args: any[]) => Promise<any>> & { demo?: boolean };
  
 export type ThGlobal = Record<string, any>;
 

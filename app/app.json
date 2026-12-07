@@ -2,7 +2,7 @@
   "expo": {
     "name": "Trainer Hub",
     "slug": "trainer-hub",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "trainerhub",
@@ -32,6 +32,21 @@
           "backgroundColor": "#16181d",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 120
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Trainer Hub uses the camera to scan food barcodes and record form-check videos.",
+          "microphonePermission": "Trainer Hub records sound with form-check videos.",
+          "recordAudioAndroid": true,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Trainer Hub lets you pick progress photos and form-check videos."
         }
       ]
     ],

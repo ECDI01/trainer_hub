@@ -20,6 +20,9 @@ function Ready() {
         <Stack.Screen name="log" options={{ title: 'Workout', headerBackTitle: 'Back' }} />
         <Stack.Screen name="builder" options={{ title: 'Workout builder', headerBackTitle: 'Back' }} />
         <Stack.Screen name="program/[id]" options={{ title: 'Program', headerBackTitle: 'Back' }} />
+        <Stack.Screen name="food-add" options={{ title: 'Log food', headerBackTitle: 'Back' }} />
+        <Stack.Screen name="recipe/[id]" options={{ title: 'Recipe', headerBackTitle: 'Back' }} />
+        <Stack.Screen name="recipe-edit" options={{ title: 'Recipe', headerBackTitle: 'Back' }} />
       </Stack>
     </>
   );
