@@ -1,0 +1,72 @@
+# Publishes the app to Expo so you can open it in Expo Go on your phone.
+# Runs in the cloud on every change to app/ (or by hand from the Actions tab). Nothing runs on your computer.
+# Needs one repository secret: EXPO_TOKEN (expo.dev > Account settings > Access tokens).
+name: App preview (Expo Go)
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/app-preview.yml']
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Check the Expo token is set
+        working-directory: .
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Add a repository secret named EXPO_TOKEN (expo.dev > Account settings > Access tokens), then run this again."
+            exit 1
+          fi
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - run: npm ci
+
+      - name: Type check and lint
+        run: npx tsc --noEmit && npx expo lint
+
+      - name: Link the Expo project (creates it on the first run)
+        run: |
+          eas init --non-interactive --force
+          eas update:configure --platform all --non-interactive
+
+      - name: Publish the update
+        id: update
+        run: |
+          eas update --branch preview --message "${{ github.event.head_commit.message || 'Manual publish' }}" --non-interactive --json > update.json
+          cat update.json
+
+      - name: Show how to open it on your phone
+        run: |
+          PROJECT_ID=$(node -p "require('./app.json').expo.extra.eas.projectId")
+          GROUP_ID=$(node -p "require('./update.json')[0].group")
+          OWNER=$(eas whoami | head -1)
+          {
+            echo "## Open Trainer Hub on your phone"
+            echo ""
+            echo "1. Install **Expo Go** from the App Store or Google Play and sign in with the same Expo account."
+            echo "2. Scan this QR code with your phone's camera (iPhone) or with Expo Go (Android):"
+            echo ""
+            echo "![QR code](https://qr.expo.dev/eas-update?slug=exp&projectId=${PROJECT_ID}&groupId=${GROUP_ID}&format=png)"
+            echo ""
+            echo "Or open the project on expo.dev and tap **Preview**: https://expo.dev/accounts/${OWNER}/projects/trainer-hub/updates"
+          } >> "$GITHUB_STEP_SUMMARY"
