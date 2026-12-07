@@ -3,7 +3,7 @@ import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import type { ColorValue } from 'react-native';
 
-import { useData } from '@/lib/data';
+import { useData, useQuery } from '@/lib/data';
 import { C, F } from '@/lib/theme';
 
 type Icon = ComponentProps<typeof Ionicons>['name'];
@@ -17,6 +17,7 @@ export default function TabsLayout() {
   const { me } = useData();
   const role = me?.role ?? 'client';
   const member = role === 'client' || role === 'solo';
+  const unread = useQuery(a => a.unreadCount()).data as number | undefined;
   return (
     <Tabs
       screenOptions={{
@@ -29,6 +30,8 @@ export default function TabsLayout() {
       <Tabs.Screen name="index" options={tab('Train', 'barbell-outline')} />
       <Tabs.Screen name="progress" options={tab('Progress', 'stats-chart-outline', member)} />
       <Tabs.Screen name="food" options={tab('Food', 'nutrition-outline', member)} />
+      <Tabs.Screen name="coach" options={{ ...tab('Coach', 'chatbubbles-outline', role === 'client'), tabBarBadge: unread || undefined }} />
+      <Tabs.Screen name="community" options={tab('Social', 'people-outline', member)} />
       <Tabs.Screen name="more" options={tab(member ? 'Profile' : 'More', member ? 'person-outline' : 'menu-outline')} />
     </Tabs>
   );

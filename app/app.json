@@ -48,7 +48,8 @@
         {
           "photosPermission": "Trainer Hub lets you pick progress photos and form-check videos."
         }
-      ]
+      ],
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true,

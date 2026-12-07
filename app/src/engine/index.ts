@@ -35,6 +35,9 @@ function installShims(mem: Map<string, string>, persist: () => void) {
     setItem: (k: string, v: string) => { mem.set(k, String(v)); persist(); },
     removeItem: (k: string) => { mem.delete(k); persist(); },
   };
+  // Form-check videos: the web code makes a blob URL from the chosen file; on the phone the picked file already has a uri.
+  const U = g.URL as { createObjectURL?: (f: unknown) => string } | undefined;
+  if (U) { const orig = U.createObjectURL; U.createObjectURL = (f: unknown) => { const uri = (f as { uri?: string } | null)?.uri; if (uri) return uri; try { return orig ? orig.call(U, f) : ''; } catch { return ''; } }; }
   // What ui.js would normally set up on the website (navigation tables and view registries).
   g.TH = {
     NAV: {

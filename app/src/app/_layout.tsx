@@ -22,6 +22,11 @@ function Ready() {
         <Stack.Screen name="program/[id]" options={{ title: 'Program', headerBackTitle: 'Back' }} />
         <Stack.Screen name="food-add" options={{ title: 'Log food', headerBackTitle: 'Back' }} />
         <Stack.Screen name="recipe/[id]" options={{ title: 'Recipe', headerBackTitle: 'Back' }} />
+        <Stack.Screen name="chat/[id]" options={{ title: 'Chat', headerBackTitle: 'Back' }} />
+        <Stack.Screen name="challenge/[id]" options={{ title: 'Challenge', headerBackTitle: 'Back' }} />
+        <Stack.Screen name="gym/[id]" options={{ title: 'Gym', headerBackTitle: 'Back' }} />
+        <Stack.Screen name="trainer/[id]" options={{ title: 'Trainer', headerBackTitle: 'Back' }} />
+        <Stack.Screen name="person/[id]" options={{ title: 'Profile', headerBackTitle: 'Back' }} />
         <Stack.Screen name="recipe-edit" options={{ title: 'Recipe', headerBackTitle: 'Back' }} />
       </Stack>
     </>
