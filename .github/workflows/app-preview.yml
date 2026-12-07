@@ -3,10 +3,8 @@
 # Needs one repository secret: EXPO_TOKEN (expo.dev > Account settings > Access tokens).
 name: App preview (Expo Go)
 
+# Optional: run by hand only. The installable Android app comes from android-apk.yml.
 on:
-  push:
-    branches: [main]
-    paths: ['app/**', '.github/workflows/app-preview.yml']
   workflow_dispatch:
 
 jobs:

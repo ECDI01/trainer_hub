@@ -8,7 +8,6 @@
     "scheme": "trainerhub",
     "userInterfaceStyle": "light",
     "ios": {
-      "icon": "./assets/expo.icon",
       "bundleIdentifier": "app.trainerhub.mobile"
     },
     "android": {
@@ -32,7 +31,7 @@
         {
           "backgroundColor": "#16181d",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 120
         }
       ]
     ],

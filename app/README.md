@@ -6,14 +6,11 @@ One React Native codebase for iPhone and Android, built with Expo SDK 58 and Exp
 
 **Screens so far:** Today, Calendar (trainer programs red, own programs blue, AI planner green, classes yellow), Classes (book, cancel, waitlist), Profile, and the workout logger with a rest timer.
 
-## Try it on your phone (free, nothing to install on a computer)
+## Install it on an Android phone (free)
 
-1. Make a free account at expo.dev and install **Expo Go** on your phone.
-2. On expo.dev, create an access token (Account settings › Access tokens).
-3. In this GitHub repo: Settings › Secrets and variables › Actions › New repository secret, name `EXPO_TOKEN`, paste the token.
-4. Open the Actions tab › **App preview (Expo Go)** › Run workflow. When it finishes, the run's summary shows a QR code: scan it to open the app in Expo Go.
+The **Android app (APK)** workflow builds the real app on GitHub's servers whenever `app/` changes (or run it by hand from the Actions tab). Each build is published under **Releases**: open the latest release on your phone, download the `.apk`, and tap it to install. Newer builds install over older ones.
 
-Every change pushed to `app/` publishes a new version automatically.
+iPhone installs need the paid Apple Developer account, so they come later.
 
 ## Code layout
 
