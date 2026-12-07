@@ -11,7 +11,7 @@ type Item = { exercise_id: number; name: string; sets: string; reps: string; wei
 
 /** Build or edit a workout. Trainers can also hand it to clients. */
 export default function Builder() {
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  const { id, assign } = useLocalSearchParams<{ id?: string; assign?: string }>();
   const { me, act, api } = useData();
   const q = useQuery(async a => ({
     exs: ((await a.exercises()) as Exercise[]).filter(e => e.status === 'approved'),
@@ -21,7 +21,7 @@ export default function Builder() {
   const [title, setTitle] = useState('');
   const [notes, setNotes] = useState('');
   const [items, setItems] = useState<Item[]>([]);
-  const [assigned, setAssigned] = useState<number[]>([]);
+  const [assigned, setAssigned] = useState<number[]>(assign ? [+assign] : []);
   const [search, setSearch] = useState('');
   const [picking, setPicking] = useState(false);
 

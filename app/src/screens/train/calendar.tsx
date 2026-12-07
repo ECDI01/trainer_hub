@@ -13,13 +13,13 @@ const DOW = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const monthStart = (d: string) => `${d.slice(0, 7)}-01`;
 const shiftMonth = (d: string, n: number) => { const [y, m] = d.split('-').map(Number), x = new Date(y, m - 1 + n, 1); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-01`; };
 
-export function CalendarTab() {
+export function CalendarTab({ uid }: { uid?: number } = {}) {
   const { me, act, api } = useData();
   const t = today();
   const [mode, setMode] = useState<'month' | 'week'>('month');
   const [cursor, setCursor] = useState(t);
   const [sel, setSel] = useState(t);
-  const q = useQuery(async a => ({ cal: (await a.calendar().catch(() => [])) as Enrollment[], cls: (me!.modules.classes ? await a.classes().catch(() => []) : []) as Klass[] }));
+  const q = useQuery(async a => ({ cal: (await a.calendar(uid).catch(() => [])) as Enrollment[], cls: (me!.modules.classes && !uid ? await a.classes().catch(() => []) : []) as Klass[] }), [uid]);
   if (!q.data) return <Loading />;
   const { cal, cls } = q.data, days = byDate(cal), booked = cls.filter(c => c.my_status);
   const kls = (d: string) => booked.filter(c => classDate(c) === d);
