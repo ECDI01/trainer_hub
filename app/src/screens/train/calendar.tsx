@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { Text } from '@/components/text';
 
 import { DayEventCard } from '@/components/day-event';
 import { Button, Card, H2, H3, Loading, Row, Seg, T } from '@/components/ui';

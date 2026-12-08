@@ -1,6 +1,8 @@
 /** Small building blocks in the Trainer Hub style: white cards, condensed headings, one hot signal colour. */
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
+
+import { Text, TextInput } from '@/components/text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { addDays, fmtDay } from '@/lib/dates';
@@ -88,7 +90,7 @@ export function DateStep({ value, onChange, label }: { value: string; onChange: 
       <Row>
         <Button kind="ghost" small label="−7" onPress={() => onChange(addDays(value, -7))} />
         <Button kind="ghost" small label="‹" onPress={() => onChange(addDays(value, -1))} />
-        <Text style={[s.t, { minWidth: 110, textAlign: 'center', fontFamily: F.semi }]}>{fmtDay(value)}</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={[s.t, { flex: 1, minWidth: 0, textAlign: 'center', fontFamily: F.semi }]}>{fmtDay(value)}</Text>
         <Button kind="ghost" small label="›" onPress={() => onChange(addDays(value, 1))} />
         <Button kind="ghost" small label="+7" onPress={() => onChange(addDays(value, 7))} />
       </Row>

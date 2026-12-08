@@ -3,7 +3,9 @@
  * Screens read with useQuery(fn) and change things with act(promise, message).
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Animated, StyleSheet, Text } from 'react-native';
+import { Animated, StyleSheet } from 'react-native';
+
+import { Text } from '@/components/text';
 
 import { getApi, getTH, initEngine, type Api, type ThGlobal } from '@/engine';
 import { C, F } from '@/lib/theme';

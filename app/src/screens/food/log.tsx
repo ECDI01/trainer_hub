@@ -33,7 +33,8 @@ export function FoodLogTab() {
           <Pressable onPress={() => setEditT(editT == null ? String(d.target_kj) : null)} accessibilityRole="button"><T small mut>of {energy(d.target_kj, u)} ✎</T></Pressable>
         </Row>
         <Meter value={d.totals.kj} max={d.target_kj} />
-        <T small mut>{left >= 0 ? `${energy(left, u)} left` : `${energy(-left, u)} over`} · Protein {Math.round(d.totals.protein)} g · Fat {Math.round(d.totals.fat)} g · Carbs {Math.round(d.totals.carbs)} g</T>
+        <T small mut>{left >= 0 ? `${energy(left, u)} left` : `${energy(-left, u)} over`}</T>
+        <T small>Protein {Math.round(d.totals.protein)} g · Fat {Math.round(d.totals.fat)} g · Carbs {Math.round(d.totals.carbs)} g</T>
         {editT != null && (
           <Row style={{ alignItems: 'flex-end' }}>
             <Field label="Daily target (kJ)" value={editT} onChangeText={setEditT} keyboardType="number-pad" />
@@ -53,7 +54,7 @@ export function FoodLogTab() {
             {items.map(e => (
               <Pressable key={e.id} onLongPress={() => del(e)} accessibilityHint="Long press to remove">
                 <Row style={{ justifyContent: 'space-between' }}>
-                  <View style={{ flex: 1 }}><T small>{e.name}</T><T small mut>{e.grams ? `${e.grams} g` : `${e.servings} serve${e.servings === 1 ? '' : 's'}`} · P {e.protein} F {e.fat} C {e.carbs}</T></View>
+                  <View style={{ flex: 1 }}><T small>{e.name}</T><T small mut>{e.grams ? `${e.grams} g` : `${e.servings} serve${e.servings === 1 ? '' : 's'}`} · Protein {e.protein} g · Fat {e.fat} g · Carbs {e.carbs} g</T></View>
                   <T small>{energy(e.kj, u)}</T>
                   <Pressable onPress={() => del(e)} hitSlop={10} accessibilityLabel={`Remove ${e.name}`}><T small style={{ color: C.mut }}>✕</T></Pressable>
                 </Row>

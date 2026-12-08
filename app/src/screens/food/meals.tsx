@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Alert, Pressable, View } from 'react-native';
 
 import { energy } from '@/components/food-picker';
-import { Button, Card, Chip, ErrorBox, Field, H2, H3, Loading, Row, Seg, T } from '@/components/ui';
+import { Button, Card, ErrorBox, Field, H2, H3, Loading, Row, Seg, T } from '@/components/ui';
 import { useData, useQuery } from '@/lib/data';
 import { addDays, fmtDay, monday, today } from '@/lib/dates';
 import { C } from '@/lib/theme';
@@ -19,7 +19,7 @@ export function MealsTab() {
     <>
       <Row style={{ justifyContent: 'space-between' }}>
         <Button small kind="ghost" label="‹" onPress={() => setWk(addDays(wk, -7))} />
-        <T bold>Week of {fmtDay(wk)}</T>
+        <T bold numberOfLines={1} style={{ flex: 1, textAlign: 'center' }}>Week of {fmtDay(wk)}</T>
         <Button small kind="ghost" label="›" onPress={() => setWk(addDays(wk, 7))} />
       </Row>
       {me?.modules.shopping_list ? <Seg items={[['plan', 'Meal plan'], ['shop', 'Shopping list']]} value={view} onChange={setView} /> : null}
@@ -81,10 +81,16 @@ function Shopping({ wk }: { wk: string }) {
         <Card key={a.name}>
           <H3>{a.name}</H3>
           {a.items.map(i => (
-            <Row key={i.key} style={{ justifyContent: 'space-between' }}>
-              <Chip label={i.name} on={i.checked} onPress={() => act(api => api.shopToggle(wk, i.key))} />
-              <T small mut>{i.amount ?? ''}</T>
-            </Row>
+            <Pressable key={i.key} onPress={() => act(api => api.shopToggle(wk, i.key))} accessibilityRole="checkbox" accessibilityState={{ checked: i.checked }} accessibilityLabel={`${i.name}${i.amount ? `, ${i.amount}` : ''}`}
+              style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 8, borderTopWidth: 1, borderColor: C.soft, opacity: pressed ? 0.6 : 1 })}>
+              <View style={{ width: 24, height: 24, borderRadius: 6, borderWidth: 2, borderColor: i.checked ? C.good : C.line, backgroundColor: i.checked ? C.good : C.card, alignItems: 'center', justifyContent: 'center', marginTop: 1 }}>
+                {i.checked ? <T small bold style={{ color: '#fff' }}>✓</T> : null}
+              </View>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <T style={i.checked ? { color: C.mut, textDecorationLine: 'line-through' } : undefined}>{i.name}</T>
+                {i.amount ? <T small mut>{i.amount}</T> : null}
+              </View>
+            </Pressable>
           ))}
         </Card>
       ))}

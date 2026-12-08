@@ -4,7 +4,9 @@
  */
 import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+
+import { Text, TextInput } from '@/components/text';
 
 import { startWorkout } from '@/components/day-event';
 import { Button, Card, Chip, DateStep, Field, H2, H3, Loading, Pill, Row, Seg, T } from '@/components/ui';
@@ -255,9 +257,7 @@ export function PlannerTab() {
                 <View style={{ flexDirection: 'row', gap: 4 }}>
                   {Array.from({ length: 7 }, (_, k) => { const s = wk * 7 + k, d = addDays(inp.rosterStart, s), on = inp.roster.includes(s);
                     return (
-                      <View key={s} style={{ flex: 1 }}>
-                        <Chip label={`${'MTWTFSS'[dow(d) - 1]}\n${+d.slice(8)}`} on={on} onPress={() => change({ roster: toggle(inp.roster, s).sort((a, b) => a - b) })} />
-                      </View>
+                      <DayCell key={s} day={'MTWTFSS'[dow(d) - 1]} date={+d.slice(8)} on={on} label={fmtDay(d)} onPress={() => change({ roster: toggle(inp.roster, s).sort((a, b) => a - b) })} />
                     ); })}
                 </View>
               </View>
@@ -320,3 +320,14 @@ export function PlannerTab() {
 }
 // keep parse imported for date math helpers used by older Hermes builds
 void parse;
+
+/** One day in the 2-week roster: weekday letter over the date, filled orange when it's a training day. */
+function DayCell({ day, date, on, label, onPress }: { day: string; date: number; on: boolean; label: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={`${label}, ${on ? 'training day' : 'rest day'}`}
+      style={({ pressed }) => ({ flex: 1, minWidth: 0, height: 58, borderRadius: 12, alignItems: 'center', justifyContent: 'center', gap: 2, borderWidth: 1, borderColor: on ? C.hot : C.line, backgroundColor: on ? C.hot : pressed ? C.soft : C.card })}>
+      <Text numberOfLines={1} style={{ fontFamily: F.medium, fontSize: 12, color: on ? '#ffe2d6' : C.mut }}>{day}</Text>
+      <Text numberOfLines={1} style={{ fontFamily: F.semi, fontSize: 16, color: on ? '#ffffff' : C.ink }}>{date}</Text>
+    </Pressable>
+  );
+}

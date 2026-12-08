@@ -1,6 +1,8 @@
 /** Small line chart drawn with SVG. Fits its container's width. */
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+
+import { Text } from '@/components/text';
 import Svg, { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
 
 import { fmtDay } from '@/lib/dates';
