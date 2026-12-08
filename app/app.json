@@ -2,7 +2,7 @@
   "expo": {
     "name": "Trainer Hub",
     "slug": "trainer-hub",
-    "version": "0.4.1",
+    "version": "0.4.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "trainerhub",
